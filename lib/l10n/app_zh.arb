@@ -1,0 +1,1636 @@
+{
+  "@@locale": "zh",
+  "commonCancel": "取消",
+  "commonOk": "确定",
+  "commonRestore": "恢复",
+  "commonShare": "分享",
+  "commonGotIt": "知道了",
+  "commonError": "错误：{error}",
+  "settingsTitle": "设置",
+  "settingsSubtitle": "Inklus {version} · 笔记存储在此设备上",
+  "settingsSectionDrive": "Google Drive",
+  "settingsSectionAppearance": "外观",
+  "settingsSectionFiles": "备份和文件",
+  "settingsSectionTools": "工具",
+  "settingsSectionAbout": "关于",
+  "settingsImportTitle": "导入 .inklus 或备份",
+  "settingsImportSubtitle": "笔记本（.inklus）或完整备份（.zip），自动识别",
+  "settingsExportTitle": "导出完整备份",
+  "settingsExportSubtitle": "将所有笔记本、图片和废纸篓打包为一个 .zip",
+  "settingsAutosaveTitle": "自动保存",
+  "settingsAutosaveSubtitle": "每次更改都会立即保存在此设备上。每次打开和关闭笔记时都会保存一个版本（⋮ 菜单 → 版本历史记录）。",
+  "settingsStatsTitle": "书写统计",
+  "settingsStatsSubtitle": "笔迹、页面、连续记录和活动",
+  "settingsRemindersTitle": "提醒",
+  "settingsRemindersSubtitle": "与笔记本关联的提醒",
+  "settingsTrashTitle": "废纸篓",
+  "settingsTrashSubtitle": "恢复已删除的笔记本和笔记",
+  "settingsAppTagline": "专为触控笔平板打造的手写体验",
+  "settingsFreeTitle": "免费且开源",
+  "settingsFreeSubtitle": "开源软件（GPL-3.0）。没有付费功能、广告或数据分析。",
+  "settingsPrivacyTitle": "隐私政策",
+  "settingsPrivacySubtitle": "了解应用会处理哪些数据，以及数据的去向",
+  "settingsSourceTitle": "源代码",
+  "settingsSourceSubtitle": "在 GitHub 上报告错误或提出改进建议",
+  "settingsErrorLogTitle": "错误日志",
+  "settingsErrorLogSubtitle": "仅存储在此设备上；你可以分享日志来帮助修复错误",
+  "settingsErrorLogEmpty": "没有记录错误",
+  "settingsErrorLogCount": "{count, plural, =1{记录了 1 个错误} other{记录了 {count} 个错误}}",
+  "settingsErrorLogShareSubtitle": "通过电子邮件或 GitHub issue 分享",
+  "settingsErrorLogClear": "清除日志",
+  "settingsErrorLogCleared": "日志已清除",
+  "settingsErrorLogSubject": "Inklus {version} 错误日志",
+  "settingsOpenFailed": "无法打开 {url}",
+  "settingsTheme": "主题",
+  "settingsLowPowerTitle": "省电与节省内存",
+  "settingsLowPowerSubtitle": "在配置较低的平板电脑和手机上减少内存占用：使用较轻量的图片。打开下一篇笔记时生效。",
+  "settingsThemeLight": "浅色",
+  "settingsThemeDark": "深色",
+  "settingsThemeSystem": "跟随系统",
+  "driveConnected": "已连接",
+  "driveCloudCopy": "云端备份",
+  "driveGoogleAccount": "Google 账号",
+  "driveOptionalPitch": "可选：在 Google 云端硬盘中保留一份笔记副本",
+  "driveConnect": "连接",
+  "driveUploadNow": "立即上传",
+  "driveUploadNowSubtitle": "上传已启用同步的笔记本中的笔记",
+  "driveRestore": "从云端硬盘恢复",
+  "driveRestoreSubtitle": "获取最新版本，并恢复此设备上缺失的笔记",
+  "driveNoteVersions": "笔记版本",
+  "driveNoteVersionsSubtitle": "在编辑器中：⋮ → 版本历史记录",
+  "driveSwitchAccount": "切换账号",
+  "driveSignOut": "退出登录",
+  "driveAccount": "账号",
+  "driveConnectedAs": "已连接为 {email}",
+  "driveNotConfigured": "Google 尚未配置",
+  "driveSignOutQuestion": "要退出登录吗？",
+  "driveSignOutBody": "备份将不再上传到 Google Drive。已保存在 Drive 中的副本会保留。",
+  "driveSignedOut": "已退出登录",
+  "driveUploaded": "{count, plural, =0{没有启用同步的笔记本} =1{已将 1 条笔记上传到 Drive} other{已将 {count} 条笔记上传到 Drive}}",
+  "driveRestoreBody": "仅当 Drive 中的副本较新时，才会替换此设备上的笔记。此处缺失的笔记会恢复到原笔记本（或新建的“从 Drive 恢复”笔记本）。",
+  "backupSaveTitle": "保存 Inklus 备份",
+  "backupSaved": "备份已保存",
+  "driveSignInIncomplete": "登录未完成",
+  "driveDetails": "详情",
+  "driveSignInHelpTitle": "无法登录",
+  "driveSignInHelpBody": "如果你刚刚关闭了账号选择器，则无需担心。如果你选择了账号但未能连接，几乎总是因为应用的签名密钥（SHA-1）尚未在 Google Cloud 中为 com.inklus.inklus 注册。\n\n技术详情：\n{details}",
+  "driveNotebooksTitle": "同步的笔记本",
+  "driveNotebooksSubtitle": "每本笔记本都会保存在 Drive → Inklus → 各自的文件夹中。选择要同步的笔记本。",
+  "driveNotebooksEmpty": "还没有笔记本。",
+  "driveSyncMenu": "与 Drive 同步",
+  "driveSyncEnabled": "已启用同步",
+  "driveSyncDisabled": "已停用同步",
+  "textEditHint": "在此输入…",
+  "textEditMove": "移动文本框",
+  "textEditWidth": "文本框宽度",
+  "textEditSmaller": "缩小",
+  "textEditLarger": "放大",
+  "textEditBold": "加粗",
+  "textEditItalic": "斜体",
+  "textEditUnderline": "下划线",
+  "textEditStrike": "删除线",
+  "textEditColor": "文字颜色",
+  "textEditHighlight": "高亮",
+  "textEditAlign": "对齐方式",
+  "textEditSpacing": "行距",
+  "textEditLinkActive": "页面链接（已启用）",
+  "textEditLink": "链接到页面",
+  "textEditDelete": "删除文本框",
+  "textEditDone": "完成",
+  "textEditWholeBox": "整个文本框",
+  "textEditNoHighlight": "无高亮",
+  "textEditUnlink": "移除链接",
+  "commonPageN": "第 {n} 页",
+  "marketWhereTemplate": "在页面的“模板”菜单中",
+  "marketWherePalette": "在每支笔的颜色选项中",
+  "marketWhereStickers": "在“更多工具”→“插入贴纸”中",
+  "marketHeroTitle": "探索并自定义",
+  "marketHeroSubtitle": "社区模板、调色板和贴纸，免费且采用开放许可。",
+  "marketSearch": "搜索素材包",
+  "marketTitle": "素材市场",
+  "marketOfflineCache": "离线：正在显示上次下载的目录",
+  "marketOfflineBundled": "离线：正在显示应用内置的素材包",
+  "marketAll": "全部",
+  "marketTemplates": "模板",
+  "marketPalettes": "调色板",
+  "marketStickers": "贴纸",
+  "marketPalette": "调色板",
+  "marketNoResults": "没有匹配的素材包",
+  "marketRemove": "移除",
+  "marketInstall": "安装",
+  "marketUninstalled": "已卸载“{name}”",
+  "marketInstalled": "已安装“{name}”：{where}",
+  "marketInstallFailed": "无法安装“{name}”：{error}",
+  "createTplBlank": "空白",
+  "createTplRuled": "横线",
+  "createTplGrid": "网格",
+  "createTplDots": "点阵",
+  "createTplMusic": "五线谱",
+  "createTplPlanner": "计划表",
+  "createTplHabit": "习惯追踪",
+  "createTplCornell": "康奈尔笔记",
+  "createTplWeekly": "周计划",
+  "createTplMonthly": "月计划",
+  "createTplTodo": "待办事项",
+  "createTplStoryboard": "分镜脚本",
+  "createTplMillimeter": "方格纸",
+  "createTplSheet": "A4纸",
+  "createTitle": "新建笔记本",
+  "createName": "名称",
+  "createNameHint": "我的笔记本",
+  "createCover": "封面",
+  "createYourImage": "你的图片",
+  "createChangeImage": "更换图片",
+  "createColor": "颜色",
+  "createNext": "下一步",
+  "createInfinite": "无限画布",
+  "createInfiniteOn": "书写时画布会自动延伸",
+  "createInfiniteOff": "固定尺寸纸张（A4）",
+  "createAction": "创建笔记本",
+  "createDefaultName": "笔记本 {n}",
+  "libRenameTitle": "重命名笔记本",
+  "libDeleteTitle": "删除笔记本",
+  "libDelete": "删除",
+  "commonSave": "保存",
+  "libSortTitle": "排列笔记本",
+  "libSortNewestFirst": "最新优先",
+  "libSortOldestFirst": "最早优先",
+  "libSortTitleAZ": "标题 A → Z",
+  "libSortTitleZA": "标题 Z → A",
+  "libNavAll": "全部",
+  "libNavRecent": "最近",
+  "libNavFavorites": "收藏夹",
+  "libImport": "导入 .inklus",
+  "libTrash": "回收站",
+  "libLightMode": "浅色模式",
+  "libDarkMode": "深色模式",
+  "libMoreOptions": "更多选项",
+  "libMyNotebooks": "我的笔记本",
+  "libClearFilter": "清除筛选",
+  "libSearchHint": "按名称或标签搜索",
+  "libSearchInNotes": "在笔记中搜索（文本和手写内容）",
+  "libSearchContent": "在内容中",
+  "libSortNewest": "最新",
+  "libSortOldest": "最早",
+  "libSortNameAZ": "名称 A–Z",
+  "libSortNameZA": "名称 Z–A",
+  "libGrid": "网格",
+  "libList": "列表",
+  "libNoResults": "未找到笔记本",
+  "libEmptyTitle": "开始书写",
+  "libNoResultsHint": "试试其他名称或标签。",
+  "libUnfavorite": "取消收藏",
+  "libFavorite": "添加到收藏",
+  "libRename": "重命名",
+  "libDuplicate": "创建副本",
+  "libTags": "标签",
+  "libSyncOff": "停止与云端硬盘同步",
+  "libMoveToTrash": "移至回收站",
+  "libNotebookOptions": "笔记本选项",
+  "libSyncWillSync": "“{title}”将与云端硬盘同步",
+  "libSyncStopped": "“{title}”已停止同步",
+  "libDeleteBody": "“{title}”将移至回收站。你可以从回收站中恢复。",
+  "libImportError": "导入错误：{error}",
+  "libCountAll": "{total, plural, =1{1 本笔记本} other{{total} 本笔记本}}",
+  "libCountOf": "共 {total} 本笔记本，已显示 {shown} 本",
+  "libNotebookSemantics": "笔记本 {title}，{when}",
+  "libEmptyHint": "创建新笔记本或导入现有笔记本，\\n开始使用。",
+  "noteRenameTitle": "重命名笔记",
+  "noteDeleteTitle": "删除笔记",
+  "noteNew": "新建笔记",
+  "noteNameHint": "我的笔记",
+  "noteCreate": "创建",
+  "noteEmptyTitle": "暂无笔记",
+  "noteEmptyHint": "创建第一篇笔记，开始书写。",
+  "noteCreateAction": "创建笔记",
+  "noteOptions": "选项",
+  "timeNow": "刚刚",
+  "tplInfiniteHint": "无限页面会随着书写不断延伸",
+  "tplOwn": "图片或 PDF",
+  "tplFromMarket": "来自素材市场",
+  "tplMine": "我的模板",
+  "tplSaveCurrent": "保存当前模板",
+  "tplCustomize": "自定义",
+  "tplLineColor": "线条颜色",
+  "tplSpacing": "间距",
+  "tplFixedSheet": "固定尺寸页面",
+  "tplSheetSize": "页面尺寸",
+  "tplLetter": "Letter",
+  "tplHowTitle": "如何使用模板？",
+  "tplHowBody": "图片将作为背景，供你在上面书写。",
+  "tplAsSheet": "作为固定页面",
+  "tplAsFill": "无限延伸",
+  "tplOnlyImage": "只有包含图片的模板才能保存",
+  "tplSaveTitle": "保存模板",
+  "tplDefaultName": "我的模板",
+  "tplSaved": "模板已保存",
+  "tplDeleteTitle": "删除模板",
+  "tplDeleteBody": "要删除此已保存的模板吗？",
+  "colorCustomTitle": "自定义颜色",
+  "colorCurrent": "当前",
+  "colorNew": "新建",
+  "colorWheel": "色轮",
+  "colorHue": "色相",
+  "colorSaturation": "饱和度",
+  "colorBrightness": "亮度",
+  "colorUse": "使用",
+  "timeMinAgo": "{n} 分钟前",
+  "timeHoursAgo": "{n} 小时前",
+  "timeDaysAgo": "{n} 天前",
+  "timeDeletedNow": "刚刚删除",
+  "timeDeletedMin": "{n} 分钟前删除",
+  "timeDeletedHours": "{n} 小时前删除",
+  "timeDeletedDays": "已于 {n} 天前删除",
+  "timeDeletedOn": "已于 {date} 删除",
+  "noteDeleteBody": "“{title}”将从此笔记本中移除。",
+  "noteDefaultName": "笔记 {n}",
+  "noteCount": "{count, plural, =1{1 条笔记} other{{count} 条笔记}}",
+  "notePageCount": "{count, plural, =1{1 个页面} other{{count} 个页面}} · {when}",
+  "tplImageLoadFailed": "无法加载图片：{error}",
+  "tplSaveFailed": "保存失败：{error}",
+  "colorSliders": "滑块",
+  "selPaste": "粘贴",
+  "selCopy": "复制",
+  "selCopied": "已复制",
+  "selThinner": "变细",
+  "selThicker": "变粗",
+  "selToText": "转换为文本",
+  "selDeselect": "取消选择",
+  "selNoText": "所选内容中未识别到文本",
+  "selConvert": "转换",
+  "popPenType": "笔类型",
+  "popThickness": "粗细",
+  "popStraighten": "拉直图形",
+  "popNo": "不拉直",
+  "popOnHold": "按住时",
+  "popAlways": "始终",
+  "popShapeOffHint": "笔迹保持原样。",
+  "popShapeHoldHint": "画好图形后，在末尾停住笔不动即可拉直。不要抬笔，移动笔尖可调整图形。撤销可恢复原笔迹。",
+  "popShapeAlwaysHint": "抬笔时，所有可识别的图形都会自动拉直。",
+  "popAdvanced": "高级笔迹设置",
+  "popMode": "模式",
+  "popPartial": "部分",
+  "popStroke": "笔迹",
+  "popHighlighter": "荧光笔",
+  "popEraseOff": "只擦除触碰到的部分，就像橡皮擦一样。",
+  "popEraseStroke": "触碰笔迹时，擦除整条笔迹。",
+  "popEraseHighlighter": "只擦除荧光笔笔迹，不影响墨迹。",
+  "popSize": "大小",
+  "tbBackToLibrary": "返回资料库",
+  "tbHidePages": "隐藏页面",
+  "tbPages": "页面",
+  "tbHideLayers": "隐藏图层",
+  "tbLayers": "图层",
+  "tbInsertImage": "插入图片",
+  "tbRuler": "直尺",
+  "tbRulerNext": "直尺（点击：量角器）",
+  "tbProtractorNext": "量角器（点击：隐藏）",
+  "tbMoveSelect": "移动/选择图片和笔迹",
+  "tbFill": "填充区域",
+  "tbHideMagnifier": "隐藏放大镜",
+  "tbMagnifier": "放大镜",
+  "tbLaserOff": "关闭激光笔",
+  "tbLaser": "激光笔",
+  "tbInsertSticker": "插入贴纸",
+  "tbPageTemplate": "页面模板",
+  "tbMoreTools": "更多工具",
+  "tbUndo": "撤销",
+  "tbRedo": "重做",
+  "pgUnbookmark": "移除书签",
+  "pgBookmark": "为页面添加书签",
+  "pgShowAll": "显示全部",
+  "pgOnlyBookmarked": "仅显示已添加书签的页面",
+  "commonClose": "关闭",
+  "pgOptions": "页面选项",
+  "pgNew": "新建页面",
+  "tagTitle": "笔记本标签",
+  "tagSubtitle": "方便在智能文件夹中查找和整理",
+  "tagActive": "已启用的标签",
+  "tagOthers": "其他标签",
+  "tagNew": "新建标签…",
+  "tagAdd": "添加标签",
+  "tagSave": "保存标签",
+  "trashDeleteForever": "永久删除",
+  "trashEmptyTitle": "清空回收站",
+  "trashEmpty": "清空",
+  "trashSubtitleEmpty": "删除的内容会在这里保留 30 天",
+  "trashEmptyState": "回收站为空",
+  "trashLegacy": "笔记本（旧格式）",
+  "trashNote": "笔记",
+  "trashReturn": "移回原笔记本",
+  "strokeSubtitle": "压力、平滑度和笔迹流畅度",
+  "strokeNone": "橡皮擦和选区没有笔迹选项。",
+  "strokeQuickSize": "快速调整大小",
+  "strokePressure": "压力变化",
+  "strokePressureDesc": "按压时笔迹粗细的变化幅度",
+  "strokeSmoothing": "平滑",
+  "strokeSmoothingDesc": "让笔迹曲线更圆滑",
+  "strokeStabilizer": "稳定器",
+  "strokeStabilizerDesc": "减少手部抖动",
+  "strokeReset": "重置设置",
+  "sizeThin": "细",
+  "sizeMedium": "中",
+  "sizeThick": "粗",
+  "sizeExtra": "特大",
+  "sizeSmall": "小",
+  "sizeLarge": "大",
+  "toolPen": "圆珠笔",
+  "toolPencil": "铅笔",
+  "toolCalligraphy": "书法笔",
+  "toolBrush": "画笔",
+  "toolMarker": "马克笔",
+  "toolSpray": "喷枪",
+  "toolEraser": "橡皮擦",
+  "toolSelect": "移动 / 选择",
+  "toolLasso": "套索",
+  "toolFill": "填充",
+  "toolText": "文本",
+  "selRecognizeFailed": "无法识别：{error}",
+  "tbPenSlot": "{tool} {n}",
+  "canvasSemantics": "绘图画布",
+  "tbPageOf": "第 {n} 页，共 {total} 页",
+  "pgPagesCount": "页面（{n}）",
+  "strokeOptionsOf": "{tool}选项",
+  "trashRestoredMsg": "“{title}”已恢复",
+  "trashPurgeBody": "“{title}”将被永久删除。此操作无法撤销。",
+  "trashEmptyBody": "{count, plural, =1{1 个项目} other{{count} 个项目}}将被永久删除。此操作无法撤销。",
+  "trashSubtitleCount": "{count, plural, =1{1 个项目} other{{count} 个项目}} · 30 天后自动删除",
+  "trashEmptyStateBody": "删除的笔记本和笔记会在此保留 30 天，之后将被永久删除。",
+  "trashNotebookKind": "笔记本 · {count, plural, =1{1 条笔记} other{{count} 条笔记}}",
+  "trashNoteOf": "来自“{title}”的笔记",
+  "trashLeftTomorrow": "明天删除",
+  "trashLeftDays": "还剩 {n} 天",
+  "trashInfoLine": "{what} · {deleted} · {left}",
+  "edLayerLocked": "图层已锁定 — 解锁后即可编辑",
+  "expTitle": "导出选项",
+  "expLow": "低（1024 px）",
+  "expMedium": "中（2048 px）",
+  "expHigh": "高（4096 px）",
+  "expMax": "最高（8192 px）",
+  "expTransparent": "透明背景",
+  "expTransparentHint": "不包含模板或纸张",
+  "expStrokesOnly": "仅笔迹",
+  "expStrokesOnlyHint": "不包含图片或模板",
+  "expExport": "导出",
+  "ocrUnsupported": "OCR 仅支持 Android 和 iOS",
+  "ocrWorking": "正在识别文字…",
+  "ocrNoText": "未能识别此页面上的文字",
+  "ocrResultTitle": "识别结果",
+  "ocrCopied": "文字已复制到剪贴板",
+  "edGoogleAccount": "Google 账号",
+  "edSyncedCloud": "已与云端同步",
+  "edRestoreCloud": "从云端恢复",
+  "edRestoreCloudHint": "最新版本（以最后写入为准）",
+  "edDriveVersions": "在云端硬盘中查看版本",
+  "edUploadInklus": "上传 .inklus 文件",
+  "edSyncOnForNotebook": "同步：此笔记本已开启",
+  "edSyncOffForNotebook": "同步：此笔记本已关闭",
+  "edSyncDisabledMsg": "此笔记本的同步已关闭",
+  "edSyncEnabledMsg": "此笔记本的同步已开启",
+  "edNoteSynced": "笔记已与 Google Drive 同步",
+  "edPasswordHint": "密码（未加密请留空）",
+  "edNoCloudCopy": "Google Drive 中还没有此笔记的副本",
+  "edNoteRestored": "已从 Google Drive 恢复笔记",
+  "edIsFullBackup": "该文件是完整备份，不是 .inklus 笔记本",
+  "edNoPassword": "无密码",
+  "edNotebookTitle": "笔记本标题",
+  "pdfUnsupported": "目前仅支持在 Android/iOS 上导入 PDF",
+  "pdfReadFailed": "无法读取 PDF",
+  "verRestoreTitle": "恢复版本",
+  "verRestored": "版本已恢复",
+  "verEncrypted": "加密副本",
+  "verPasswordHint": "副本密码",
+  "verDecrypt": "解密",
+  "inkUnsupported": "手写识别仅适用于 Android 和 iOS",
+  "edDeleteImage": "删除图片",
+  "edExitPresent": "退出演示",
+  "edLaserOff": "关闭激光笔",
+  "edGoToPage": "跳转到页面",
+  "edGo": "前往",
+  "edNoStickers": "你还没有安装贴纸。",
+  "edOpenMarket": "打开素材市场",
+  "edSyncing": "正在同步…",
+  "edSyncToDrive": "与 Google Drive 同步",
+  "edSynced": "已同步",
+  "edSyncError": "同步出错",
+  "menuPagePng": "页面图片（PNG）",
+  "menuPagePdf": "页面（PDF）",
+  "menuNotePdf": "整篇笔记（PDF）",
+  "menuStrokesSvg": "笔迹（SVG）",
+  "menuPptx": "演示文稿（PowerPoint）",
+  "menuInklusCopy": "复制为 .inklus",
+  "menuShareImage": "分享图片",
+  "menuSharePdf": "分享 PDF",
+  "menuShareInklus": "分享 .inklus 文件",
+  "menuExportShare": "导出并分享",
+  "menuTemplate": "模板…",
+  "menuGoToPage": "转到页面…",
+  "menuImportPdf": "导入 PDF 以进行批注",
+  "menuClearPage": "清空页面",
+  "menuSearchNote": "在笔记中搜索",
+  "menuIndexInk": "为手写内容建立索引（以便搜索）",
+  "menuOcr": "识别文字（OCR）",
+  "menuVersions": "版本历史记录",
+  "menuReminder": "创建提醒",
+  "menuNightOff": "关闭夜间模式",
+  "menuNightOn": "书写夜间模式",
+  "menuPresent": "演示模式",
+  "menuContinuousScroll": "页面间连续滚动",
+  "menuView": "视图",
+  "clearPageBody": "页面上的所有内容都将被清除。之后可以撤销此操作。",
+  "clearPageAction": "清除",
+  "pgPrev": "上一页",
+  "pgNext": "下一页",
+  "zoomOut": "缩小",
+  "zoomFit": "适合视图",
+  "zoomIn": "放大",
+  "shareTextPage": "Inklus 页面",
+  "shareTextNotebook": "Inklus 笔记本",
+  "edInsertImageFailed": "无法插入图片：{error}",
+  "expSvgFailed": "SVG 导出失败：{error}",
+  "ocrFailed": "文字识别失败：{error}",
+  "expFailed": "导出失败：{error}",
+  "expPreview": "预览：{name}",
+  "expSaveDialog": "保存 {name}",
+  "expDone": "已导出：{path}",
+  "expSaveFailed": "无法保存文件：{error}",
+  "shareFailed": "分享失败：{error}",
+  "edSignInIncomplete": "登录未完成。详情：{detail}",
+  "uploadFailed": "上传失败：{error}",
+  "restoreFailed": "恢复失败：{error}",
+  "edFileUploaded": "文件“{name}”已上传到 Google Drive",
+  "pdfImported": "已导入 PDF：{count, plural, =1{1 页} other{{count} 页}}，可供批注",
+  "verRestoreBody": "笔记将恢复到 {date} 时的状态。\\n\\n当前状态会先保存为本地版本，因此你可以从同一历史记录中撤销此次恢复。",
+  "verRestoreFailed": "无法恢复此版本：{error}",
+  "pptxFailed": "PowerPoint 导出错误：{error}",
+  "reminderCreated": "已创建提醒，时间为 {date} {time}",
+  "inkIndexed": "已为 {count, plural, =1{1 个页面} other{{count} 个页面}}中的手写内容建立索引，现在可以搜索",
+  "inkFailed": "无法识别手写内容：{error}",
+  "noteHasPages": "此笔记包含 {count, plural, =1{1 个页面} other{{count} 个页面}}",
+  "stickerInsertFailed": "无法插入贴纸：{error}",
+  "remNoNotebooks": "没有可关联的笔记本",
+  "remPickNotebook": "选择笔记本",
+  "remPickHint": "此提醒将打开此笔记本",
+  "remCreated": "提醒已创建",
+  "remMessageTitle": "提醒内容",
+  "remMessageHint": "例如：复习课堂笔记",
+  "remNoMessage": "无内容",
+  "remTitle": "提醒",
+  "remSubtitle": "与笔记本关联的提醒",
+  "remEmptyTitle": "没有提醒",
+  "remPending": "待处理",
+  "remDone": "已完成",
+  "statsTitle": "统计",
+  "statsSubtitle": "此设备上的书写活动",
+  "statsEmptyTitle": "暂无数据",
+  "statsStrokes": "笔迹",
+  "statsMinutes": "分钟",
+  "statsActiveDays": "活跃天数",
+  "statsStreaks": "连续记录",
+  "statsCurrentStreak": "当前连续天数",
+  "statsRecord": "纪录",
+  "statsActivity": "近 30 天的活动",
+  "statsDaysWithPages": "新增页面的天数",
+  "smartTitle": "智能文件夹",
+  "smartSubtitle": "自动整理笔记本",
+  "smartByColor": "按颜色",
+  "smartByTag": "按标签",
+  "onbSkip": "跳过",
+  "onbStart": "开始使用",
+  "onb1Title": "用笔书写",
+  "onb2Title": "用手指移动",
+  "onb3Title": "工具在顶部",
+  "onb4Title": "你的笔记，由你做主",
+  "layerAdd": "添加图层",
+  "layerRename": "重命名图层",
+  "verSubtitle": "恢复前会先保存当前状态",
+  "verOnDevice": "此设备上",
+  "verNoLocal": "此笔记还没有本地副本。",
+  "verOnDrive": "Google Drive 上",
+  "verNotUploaded": "此笔记尚未上传到 Drive。",
+  "smartThisWeek": "本周",
+  "smartNoTags": "无标签",
+  "smartOther": "其他",
+  "colorNone": "无颜色",
+  "colorBlue": "蓝色",
+  "colorGreen": "绿色",
+  "colorRed": "红色",
+  "colorOrange": "橙色",
+  "colorPurple": "紫色",
+  "colorPink": "粉色",
+  "colorTurquoise": "青绿色",
+  "colorGray": "灰色",
+  "onb1Body": "放心将手放在屏幕上：Inklus 会识别笔，并忽略手掌。使用笔的橡皮擦端或侧边按钮即可擦除。",
+  "onb2Body": "使用笔时，单指滚动页面，双指缩放。你也可以通过工具栏切换回用手指绘图。",
+  "onb3Body": "点按工具即可使用，再次点按可查看选项：粗细、颜色、局部擦除、形状……",
+  "onb4Body": "所有内容都会保存在此设备上，无需账号，也没有广告。你也可以选择备份到 Google Drive。",
+  "remEmptyBody": "创建与笔记本关联的提醒，再也不会忘记任何事。",
+  "statsEmptyBody": "开始在笔记本中书写，统计数据就会显示在这里。",
+  "remOverdue": " · 已逾期",
+  "statsDays": "{count, plural, =1{1 天} other{{count} 天}}",
+  "statsDayTooltip": "{date}：{strokes} 笔迹，{pages} 个页面",
+  "searchInNote": "在此笔记中搜索",
+  "searchInAll": "搜索所有笔记",
+  "searchPrompt": "输入内容以搜索",
+  "searchMatches": "{count, plural, =1{1 个匹配项} other{{count} 个匹配项}}",
+  "searchInfo": "包括文本框和已识别的手写内容（笔记菜单 → 索引手写内容）。",
+  "searchTitleMatch": "标题",
+  "pgDuplicate": "复制页面",
+  "pgDelete": "删除页面",
+  "verDriveFailed": "无法查询云端硬盘：{error}",
+  "colorSemantics": "颜色 #{hex}",
+  "errNotInklus": "此文件不是 .inklus 笔记本文件或 Inklus 备份文件。",
+  "errNotInklusFile": "不是有效的 .inklus 笔记本",
+  "errNotInklusV2": "不是有效的 .inklus v2 笔记本",
+  "errCatalogTooLarge": "目录过大",
+  "errCatalogVersion": "不支持的目录版本：{version}",
+  "errOcrUnsupported": "OCR 仅在 Android 和 iOS 上可用。",
+  "errNotSignedIn": "请先使用 Google 账号登录。",
+  "errEncrypted": "副本已加密：需要输入密码",
+  "driveConfigBody": "Google 配置错误 (clientConfigurationError)。\\n\\n可能原因：此应用的签名 SHA-1 未在 Google Cloud Console 中为软件包 com.inklus.inklus 注册。\\n\\n解决方法：\\n1. 前往 Google Cloud Console → API 和服务 → 凭据\\n2. 创建或编辑 Android OAuth 客户端 ID，并填写软件包 com.inklus.inklus 和签名 SHA-1\\n3. 在授权请求页面启用 Google 登录\\n\\n原始错误：{details}",
+  "noticeStylus": "已检测到手写笔：现在可以用手指滚动页面。可在 ⋮ → 手写笔和按键中更改",
+  "noticePageDeleted": "页面已删除",
+  "noticeFileUploaded": "文件已上传到 Google Drive",
+  "importBackupRestored": "备份已恢复：{count, plural, =1{1 本笔记本} other{{count} 本笔记本}}",
+  "importNotebookDone": "已导入笔记本“{title}”（{count, plural, =1{1 条笔记} other{{count} 条笔记}}）",
+  "importNotebookSimple": "已导入笔记本“{title}”",
+  "driveRestoreNone": "Google Drive 中没有 Inklus 副本",
+  "driveRestoreUpToDate": "所有内容都是最新的：无需恢复",
+  "driveRestoreUpdated": "已更新 {count, plural, =1{1 条笔记} other{{count} 条笔记}}",
+  "driveRestoreAdded": "已恢复 {count, plural, =1{1 项} other{{count} 项}}",
+  "driveRecovered": "已从云端硬盘恢复",
+  "packClassicName": "经典笔记本",
+  "packClassicDesc": "宽窄横线、5 毫米网格、点阵和五线谱。",
+  "packTechName": "技术纸张",
+  "packTechDesc": "精细方格纸和分栏计划表，采用柔和色调。",
+  "packStudyName": "学习配色",
+  "packStudyDesc": "蓝色和黑色墨水，红色用于批改，绿色和橙色用于强调。",
+  "packPastelName": "柔和彩色",
+  "packPastelDesc": "柔和色调，让笔记和示意图更美观。",
+  "packEarthName": "大地配色",
+  "packEarthDesc": "赭色、橄榄绿和赤陶色，在纸上对比清晰。",
+  "coverSimple": "渐变",
+  "coverClassic": "经典",
+  "coverAurora": "极光",
+  "coverWaves": "波浪",
+  "coverGeometric": "几何",
+  "coverSun": "太阳",
+  "coverDots": "点阵",
+  "coverLines": "线条",
+  "untitled": "无标题",
+  "defaultNotebookTitle": "我的笔记本",
+  "createFromPdf": "从 PDF 创建",
+  "createFromImages": "从图片创建",
+  "createFromFilePages": "{count, plural, =1{1 页} other{{count} 页}}",
+  "menuTwoFingerUndo": "双指轻点撤销",
+  "menuStrictPalm": "笔靠近时忽略手指触控",
+  "popEraserAutoRevert": "擦除后恢复到上一个工具",
+  "saveFailed": "无法保存笔记。请释放一些存储空间，系统将自动重试。",
+  "tplHalfLetter": "半 Letter",
+  "strokeCurve": "笔的灵敏度",
+  "strokeCurveDesc": "左侧：用力按压 · 右侧：轻触即可产生更多墨迹",
+  "toolTape": "学习遮挡带",
+  "tapeHint": "用遮挡带盖住答案；轻点即可显示或再次隐藏",
+  "pgRename": "设置标题",
+  "pgIndex": "目录",
+  "pgIndexEmpty": "为页面添加书签或标题后，即可在此查看",
+  "selLink": "链接到页面",
+  "selLinkTitle": "要链接到哪个页面？（1–{count}）",
+  "selLinkHint": "留空可移除链接。用手指轻点即可跳转。",
+  "audioRecord": "录制音频",
+  "audioStop": "停止录制",
+  "audioTitle": "录音",
+  "audioHint": "播放时，笔迹会与音频同步显示；用手指轻点笔迹即可听到对应时刻的内容",
+  "audioRecordNew": "新建录音",
+  "audioItem": "录音 {n}",
+  "audioDeleteTitle": "删除录音？",
+  "audioDeleteBody": "音频将被删除，笔迹会保持不变。",
+  "audioPlay": "播放",
+  "audioPause": "暂停",
+  "errMicPermission": "Inklus 需要麦克风使用权限",
+  "cardCreate": "学习卡片",
+  "cardSetBack": "设为答案",
+  "cardAskBack": "选中内容是问题。答案在其他地方吗？",
+  "cardNoBack": "不，直接保存",
+  "cardPickBack": "选择答案",
+  "cardPickBackHint": "用套索选中答案，然后轻点“设为答案”",
+  "cardCreated": "已创建卡片：前往 ⋮ → 笔记 → 学习 进行复习",
+  "menuStudy": "学习卡片（{n} 张待复习）",
+  "studyTitle": "学习",
+  "studyProgress": "已复习 {done} 张 · 剩余 {left} 张",
+  "studyShow": "显示答案",
+  "studyAgain": "再来一次",
+  "studyGood": "不错",
+  "studyEasy": "简单",
+  "studyDelete": "删除卡片",
+  "studyDeleteTitle": "删除这张卡片？",
+  "studyDeleteBody": "页面不会改变，只会移除这张卡片。",
+  "studyDoneTitle": "已全部完成！",
+  "studyDoneBody": "目前没有需要复习的卡片。稍后再来吧。",
+  "studyNoCards": "用套索选择内容，然后点按“学习卡片”来创建第一张卡片。",
+  "updateAvailable": "Inklus {version} 已推出",
+  "updateDownload": "下载",
+  "updateBody": "安装程序将从 GitHub 下载。安装后会覆盖当前版本，但不会丢失笔记。",
+  "updateNone": "你使用的是最新版本（{version}）",
+  "updateAutoTitle": "有新版本时通知我",
+  "updateAutoSubtitle": "每天检查一次 GitHub（仅查询已发布的版本；不会发送任何数据）",
+  "updateCheckNow": "立即检查更新",
+  "tabOpen": "在新标签页中打开",
+  "tabClose": "关闭标签页",
+  "tabLimit": "最多只能打开 {n} 个标签页：请先关闭一个",
+  "commonDelete": "删除",
+  "docAutoColor": "自动",
+  "docBlockMenu": "区块选项",
+  "docBullets": "项目符号列表",
+  "docChecklist": "待办清单",
+  "docClearFormat": "清除格式",
+  "docCode": "代码",
+  "docDeleteBlock": "删除区块",
+  "docEmptyLineHint": "输入内容，或使用 # 创建标题、使用 - 创建列表",
+  "docFind": "查找",
+  "docFindNext": "下一个",
+  "docFindNone": "未找到",
+  "docFont": "字体",
+  "docH1": "标题 1",
+  "docH2": "标题 2",
+  "docH3": "标题 3",
+  "docImageFull": "全宽",
+  "docImageMedium": "中",
+  "docImageSmall": "小",
+  "docIndent": "增加缩进",
+  "docInsert": "插入",
+  "docInsertDivider": "分隔线",
+  "docInsertImage": "图片",
+  "docInsertTable": "表格",
+  "docMoveDown": "下移",
+  "docMoveUp": "上移",
+  "docNormal": "普通文本",
+  "docNumbered": "编号列表",
+  "docOutdent": "减少缩进",
+  "docPlainText": "纯文本 (.txt)",
+  "docQuote": "引用",
+  "docReplaceAll": "全部替换",
+  "docReplaced": "替换次数：{count}",
+  "docReplaceWith": "替换为",
+  "docSettings": "文档设置",
+  "docStartHint": "开始书写…",
+  "docStyle": "段落样式",
+  "docTableAddCol": "列",
+  "docTableAddRow": "行",
+  "docTableDelCol": "列",
+  "docTableDelRow": "行",
+  "docTextColor": "文字颜色",
+  "docTextSize": "文字大小：{size}",
+  "docWordCount": "字数：{count}",
+  "graphAddExpr": "添加表达式",
+  "graphColor": "颜色",
+  "graphDone": "完成",
+  "graphEdit": "编辑图表",
+  "graphExprHint": "另一个表达式",
+  "graphGrid": "网格",
+  "graphHelp": "示例：y = 2x + 1 · f(x) = sin(x) · x^2 + y^2 = 9 · y <= x^2 · g(x) = f(x) + a。单独的字母（a、b、k…）会变成滑块。拖动图表可移动，双指捏合可缩放。",
+  "graphInsert": "函数图像",
+  "graphNo3d": "暂不支持 3D 图表",
+  "graphParameters": "参数",
+  "graphResetView": "重置视图",
+  "graphTitle": "图表",
+  "graphUnreadable": "无法识别此表达式",
+  "graphZoomIn": "放大",
+  "graphZoomOut": "缩小",
+  "sheetCut": "剪切",
+  "sheetCopied": "已复制",
+  "sheetColWidth": "第 {col} 列宽度",
+  "sheetCutAction": "剪切",
+  "sheetCopyAction": "复制",
+  "sheetPasteAction": "粘贴",
+  "sheetClear": "清除内容",
+  "sheetRowAbove": "在上方插入行",
+  "sheetRowBelow": "在下方插入行",
+  "sheetRowDelete": "删除行",
+  "sheetColLeft": "在左侧插入列",
+  "sheetColRight": "在右侧插入列",
+  "sheetColDelete": "删除列",
+  "sheetFillDown": "向下填充",
+  "sheetFillRight": "向右填充",
+  "sheetSortAsc": "按 A → Z 排序",
+  "sheetSortDesc": "按 Z → A 排序",
+  "sheetColWidthAction": "列宽…",
+  "sheetRenameTab": "重命名工作表",
+  "sheetDeleteTab": "删除此工作表？",
+  "sheetTabName": "工作表 {n}",
+  "sheetAddTab": "新建工作表",
+  "sheetChartSelectFirst": "请先选择数据（长按后拖动）",
+  "sheetChartBar": "柱状图",
+  "sheetChartLine": "折线图",
+  "sheetChartPie": "饼图",
+  "sheetChartTitle": "图表标题",
+  "sheetFormulaHint": "值或公式，例如 =SUM(A1:A5)",
+  "sheetFill": "填充颜色",
+  "sheetNumberFormat": "数字格式",
+  "sheetFmtAuto": "自动",
+  "sheetFmtNumber": "数字 (1,234.50)",
+  "sheetFmtCurrency": "货币 ($)",
+  "sheetFmtText": "文本",
+  "sheetLessDecimals": "减少小数位数",
+  "sheetMoreDecimals": "增加小数位数",
+  "sheetAutoSum": "自动求和",
+  "sheetFreeze": "冻结首行",
+  "sheetInsertChart": "插入图表",
+  "sheetCellActions": "更多单元格操作",
+  "bookAddNote": "添加笔记",
+  "bookEditNote": "编辑笔记",
+  "bookRemoveHighlight": "移除荧光笔标记",
+  "bookNoteTitle": "高亮笔记",
+  "bookChapterN": "第 {n} 章",
+  "bookNoNotes": "还没有高亮或书签。\n选择文本，然后点按“高亮”。",
+  "bookSearch": "在书中搜索",
+  "bookNoResults": "没有结果",
+  "bookTextSize": "文字大小",
+  "bookLineHeight": "行距",
+  "bookThemePaper": "纸张",
+  "bookThemeSepia": "复古",
+  "bookThemeNight": "夜间",
+  "bookContents": "目录",
+  "bookBookmark": "书签",
+  "bookNotes": "高亮和书签",
+  "bookReadingSettings": "阅读设置",
+  "bookOpenFailed": "无法打开这本书。文件可能已损坏或受到 DRM 保护。",
+  "bookPrevChapter": "上一章",
+  "bookNextChapter": "下一章",
+  "bookHighlight": "高亮",
+  "kindInk": "手写",
+  "kindDocument": "文档",
+  "kindSheet": "电子表格",
+  "kindBook": "图书（EPUB）",
+  "kindInkHint": "用手写笔书写：笔记、绘图和 PDF",
+  "kindDocumentHint": "支持格式化文本、标题、列表、表格和图表",
+  "kindSheetHint": "单元格、公式和图表（可打开和保存 Excel 文件）",
+  "kindBookHint": "阅读 EPUB，添加荧光笔标记、笔记和书签",
+  "importAnyTitle": "导入文件",
+  "importAnyHint": "PDF、Word、Excel、CSV、EPUB、Markdown、Xournal++、图片…",
+  "importAnyDone": "{n, plural, =1{已导入 1 条笔记} other{已导入 {n} 条笔记}}",
+  "importAnyNotebooks": "{n, plural, =1{已添加 1 本笔记本} other{已添加 {n} 本笔记本}}",
+  "importAnyFailed": "无法读取：{files}",
+  "settingsSectionModules": "学习模块",
+  "moduleDocumentHint": "像使用 Word 或 Google 文档一样写作",
+  "moduleSheetHint": "支持公式和图表的表格",
+  "moduleBookHint": "带荧光笔标记功能的 EPUB 阅读器",
+  "moduleMath": "数学",
+  "moduleMathHint": "数学表格和图表：算术、方程、导数和积分",
+  "migrateTitle": "从其他应用迁移",
+  "migrateSubtitle": "从 GoodNotes、Notability、KiloNotes、Samsung Notes 等应用导入笔记",
+  "migrateNotebookName": "已导入",
+  "migrateHowTitle": "使用方法",
+  "migrateHowBody": "从其他应用导出笔记（查看下方说明），然后在此一次性选择所有文件。Inklus 会根据文件内容识别每个文件，并创建一个“已导入”笔记本：PDF 可直接书写，Word 文件会转换为可编辑文档，Excel 文件会转换为电子表格，EPUB 会作为书籍打开。",
+  "migrateChooseFiles": "选择文件",
+  "migrateByApp": "各应用的操作步骤",
+  "migrateGoodNotes": "1. 在 GoodNotes 中打开笔记本，然后点按“分享”→“导出”。\n2. 选择 PDF（包含所需页面）。\n3. 将文件保存到“文件”或 Drive，然后在此导入：每个页面都会变成一张可继续书写的纸张。",
+  "migrateNotability": "1. 在 Notability 中向左滑动笔记（或选择多条笔记），然后点按“分享”。\n2. 选择 PDF 格式。\n3. 保存文件，然后在此选择。",
+  "migrateKiloNotes": "1. 在 KiloNotes 中打开笔记本，然后点按 ⋯ 菜单 →“分享/导出”。\n2. 选择 PDF（所有页面）。\n3. 将文件保存到设备，然后在此导入。",
+  "migrateSamsung": "1. 在 Samsung Notes 中长按笔记，然后点按“分享”（或“另存为文件”）。\n2. 手写笔记请选择“PDF 文件”，文本笔记请选择“Microsoft Word 文件”。\n3. 在此导入：PDF 可直接书写，Word 文件会转换为可编辑文档。",
+  "migrateGenericPdf": "几乎所有手写应用都能通过“分享”或“导出”将笔记导出为 PDF。将每个笔记本导出为 PDF，然后在此一次性选择所有文件。",
+  "migrateOneNote": "在 OneNote 中：文件 → 导出 → 页面或分区 → PDF（用于笔迹）或 Word (.docx)（用于文本）。然后在此选择文件。",
+  "migrateXournal": "直接选择 .xopp 或 .xoj 文件：笔迹会以可编辑的墨迹导入（保留压力和颜色），文本和图片也会一并导入。",
+  "migrateDocs": "在 Google Docs 中：文件 → 下载 → Microsoft Word (.docx)。在 Word 中，另存为 .docx。文件打开后会成为可编辑文档，并保留标题、列表、表格和图片。",
+  "migrateSheets": "在 Google Sheets 中：文件 → 下载 → Microsoft Excel (.xlsx) 或 CSV。工作表、数值、公式和粗体格式都会保留。",
+  "migrateMarkdown": "将页面导出为 Markdown (.md) 后在此选择——在 Notion 中：⋯ → 导出 → Markdown。标题、列表、复选框和引用会转换为文档格式。",
+  "migrateEpub": "无 DRM 的 EPUB 书籍可在阅读器中打开，并保留目录、荧光笔标记、笔记和书签。通过 DRM 保护购买的书籍（Kindle、Google Play）无法在其应用之外打开。",
+  "selGraph": "图表手写识别",
+  "docBigger": "增大字号",
+  "docSmaller": "减小字号",
+  "docFontSize": "字号",
+  "docFontSizeOther": "其他字号…",
+  "docSuperscript": "上标",
+  "docSubscript": "下标",
+  "docMoreColors": "更多颜色 (RGB)…",
+  "docFormatPainter": "格式刷",
+  "docLineSpacing": "行距",
+  "docLineSpacingDefault": "默认",
+  "docLinkTitle": "链接",
+  "docLinkOpen": "打开链接",
+  "docLinkEdit": "编辑链接",
+  "docLinkRemove": "移除链接",
+  "docLinkSelectFirst": "请先选择链接文本",
+  "docLinkInvalid": "链接无效（请使用 http、https 或电子邮件地址）",
+  "docChangeCase": "更改大小写",
+  "docCaseSentence": "句首字母大写",
+  "docCaseLower": "全部小写",
+  "docCaseUpper": "全部大写",
+  "docCaseTitle": "每个单词首字母大写",
+  "docPageBreak": "分页符",
+  "docInsertSymbol": "符号",
+  "docInsertDate": "今天的日期",
+  "fontSearch": "搜索 {count} 款字体",
+  "fontCatAll": "全部",
+  "fontCatSans": "无衬线",
+  "fontCatSerif": "衬线",
+  "fontCatDisplay": "展示字体",
+  "fontCatHandwriting": "手写体",
+  "fontCatMono": "等宽字体",
+  "fontCatDownloaded": "已下载",
+  "fontTapToDownload": "点击下载",
+  "fontDownloadFailed": "字体下载失败，请检查网络连接。",
+  "commonMore": "更多选项",
+  "kindMath": "数学演算纸",
+  "kindMathHint": "逐行计算、解方程、求导和积分",
+  "mathCopied": "已复制",
+  "mathCopyAll": "全部复制",
+  "mathErrParse": "无法识别这一行",
+  "mathErrUnsupported": "暂时无法计算",
+  "mathErrNoClosedForm": "没有已知的初等函数原函数（尝试使用定积分：int(f, a, b)）",
+  "mathErrUndefined": "未定义（除以零、负数开方……）",
+  "mathErrUnknowns": "含有多个未知数：请使用 solve(equation, x) 或建立方程组",
+  "mathErrNoSolution": "无解",
+  "mathErrIdentity": "对所有值都成立",
+  "mathExBasic": "算术",
+  "mathExAlgebra": "方程与代数",
+  "mathExFunctions": "变量与函数",
+  "mathExCalculus": "微积分",
+  "mathTrue": "真",
+  "mathFalse": "假",
+  "mathGraph": "绘制图像",
+  "mathRemoveGraph": "移除图像",
+  "mathLineBelow": "下方一行",
+  "mathLineHint": "输入计算式：2+2、x^2=9、integrar(x·sin x)…",
+  "mathNumericRange": "−100 到 100 之间的数值解",
+  "mathHelpTitle": "可以输入什么",
+  "mathHelpBody": "每行输入一个计算式；每行都可以使用其上方的变量和函数。以 # 开头的行是备注。轻点结果可复制，轻点 ⋮ 可绘制图像。",
+  "selCalculate": "计算",
+  "commonEdit": "编辑",
+  "docColumns": "分栏（导出为 Word）",
+  "docComment": "批注",
+  "docFootnote": "脚注",
+  "docHeader": "页眉",
+  "docFooter": "页脚",
+  "docLandscape": "横向",
+  "docPageNumbers": "页码",
+  "docPageSetup": "页面（导出和打印）",
+  "docPrint": "打印",
+  "docReview": "批注和笔记",
+  "docReviewEmpty": "还没有批注或脚注。选中文本后，使用 💬 或 📝。",
+  "docSelectTextFirst": "请先选择一些文本",
+  "docToc": "目录",
+  "docTocEmpty": "添加标题后，它们会显示在这里",
+  "docUnderlineStyle": "下划线样式",
+  "docMargins": "页边距：{mm} 毫米",
+  "menuScribbleErase": "涂画擦除",
+  "popLineStyle": "线条",
+  "popLineSolid": "实线",
+  "popLineDashed": "虚线",
+  "popLineDotted": "点线",
+  "settingsSectionPen": "笔",
+  "penTitle": "笔和按键",
+  "penSubtitle": "试用手写笔并选择各个按键的功能",
+  "penNone": "将手写笔靠近屏幕",
+  "penGeneric": "已检测到手写笔",
+  "penOf": "已检测到 {brand} 手写笔",
+  "penTry": "在此书写并按下按键进行测试",
+  "penPressure": "压力 {percent}%",
+  "penTail": "手写笔橡皮擦",
+  "penButtonPrimary": "主按键",
+  "penButtonSecondary": "第二按键",
+  "penButtonTail": "笔尾按键",
+  "penHold": "按住并书写",
+  "penClick": "按一下",
+  "penDouble": "按下或点按两次",
+  "penActNone": "无操作",
+  "penActPrevious": "上一个工具",
+  "penActNextPen": "下一支笔",
+  "penTeach": "按键没有响应？",
+  "penTeachHint": "点按此处并按下按键，让 Inklus 识别它",
+  "penLearning": "现在按下手写笔按键…",
+  "penDiagnostics": "复制诊断信息",
+  "penDiagnosticsHint": "用于报告问题的笔型号及其发送的信息",
+  "penDiagnosticsCopied": "诊断信息已复制",
+  "penReset": "重置按键",
+  "penWriting": "书写",
+  "penFinger": "也可以用手指书写",
+  "penFingerHint": "关闭：手指可滚动页面，手掌不会留下笔迹",
+  "penHaptics": "书写时振动",
+  "errPdfLocked": "PDF 受密码保护。请移除密码后重试",
+  "pdfNotPdf": "该文件不是 PDF",
+  "pdfReading": "正在打开 PDF…",
+  "pdfProgress": "第 {done} 页…",
+  "pdfProgressOf": "第 {done} 页，共 {total} 页",
+  "tplPdfTitle": "PDF 共 {count} 页",
+  "tplPdfBody": "将第一页用作当前页面的纸张，或添加全部页面以便在上面书写。",
+  "tplPdfFirst": "仅添加第一页",
+  "tplPdfAll": "全部添加",
+  "tplNotImageOrPdf": "该文件既不是图片，也不是 PDF",
+  "updateFailed": "检查失败。请检查网络连接后重试。",
+  "folderNew": "新建文件夹",
+  "folderEdit": "编辑文件夹",
+  "folderNameHint": "大学、工作、食谱…",
+  "folderNone": "无文件夹",
+  "folderMove": "移至文件夹",
+  "folderMoved": "已移至{name}",
+  "folderTakenOut": "已移出文件夹",
+  "folderDelete": "删除文件夹",
+  "folderDeleteBody": "其中的笔记本不会被删除，而是会移回“我的笔记本”。",
+  "folderCount": "{count, plural, =0{无笔记本} =1{1 本笔记本} other{{count} 本笔记本}}",
+  "folderOptions": "文件夹选项",
+  "folderEmptyTitle": "此文件夹为空",
+  "folderEmptyHint": "在此创建笔记本，或长按笔记本并将其拖到文件夹上。",
+  "folderAllFiled": "所有笔记本都已归入文件夹",
+  "libNotebooks": "笔记本",
+  "libFilter": "筛选",
+  "libEditNotebook": "名称和封面",
+  "createWhat": "从什么开始？",
+  "createPaper": "纸张",
+  "createSticker": "贴纸",
+  "createStickerNone": "无贴纸",
+  "createStickerN": "贴纸 {n}",
+  "createPdfHint": "在每张纸上书写",
+  "createImagesHint": "每张照片创建一个页面",
+  "popLassoShape": "形状",
+  "popLassoFree": "自由手绘",
+  "popLassoRect": "矩形",
+  "popLassoPicks": "选择内容",
+  "popLassoInk": "手写内容",
+  "popLassoHint": "圈选或点按内容即可选中；拖动即可移动。在选区外开始操作即可重新套索。",
+  "selCut": "剪切",
+  "selMore": "更多操作",
+  "selStraighten": "转换为形状",
+  "selStraightenNone": "看起来不像任何形状",
+  "settingsLicenses": "鸣谢与许可",
+  "popLassoImages": "图片",
+  "@commonPageN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@marketUninstalled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@marketInstalled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "@marketInstallFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@createDefaultName": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@libSyncWillSync": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@libSyncStopped": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@libDeleteBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@libImportError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@libCountAll": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@libCountOf": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@libNotebookSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "@timeMinAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@timeHoursAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@timeDaysAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@timeDeletedMin": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@timeDeletedHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@timeDeletedDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@timeDeletedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@noteDeleteBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@noteDefaultName": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@noteCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notePageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "@tplImageLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@tplSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@selRecognizeFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@tbPenSlot": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@tbPageOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@pgPagesCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@strokeOptionsOf": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "@trashRestoredMsg": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@trashPurgeBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@trashEmptyBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@trashSubtitleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@trashNotebookKind": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@trashNoteOf": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@trashLeftDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@trashInfoLine": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "deleted": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "@edInsertImageFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@expSvgFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@ocrFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@expFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@expPreview": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@expSaveDialog": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@expDone": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "@expSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@shareFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@edSignInIncomplete": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "@uploadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@restoreFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@edFileUploaded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@pdfImported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@verRestoreBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@verRestoreFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@pptxFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@reminderCreated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@inkIndexed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@inkFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@noteHasPages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@stickerInsertFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@statsDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@statsDayTooltip": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "strokes": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "@searchMatches": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@verDriveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@colorSemantics": {
+    "placeholders": {
+      "hex": {
+        "type": "String"
+      }
+    }
+  },
+  "@errCatalogVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "@driveConfigBody": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "@importBackupRestored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@importNotebookDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@importNotebookSimple": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@driveRestoreUpdated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@driveRestoreAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@createFromFilePages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@selLinkTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@audioItem": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@menuStudy": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@studyProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "@updateAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "@updateNone": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "@tabLimit": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@docReplaced": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@docTextSize": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "@docWordCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@sheetColWidth": {
+    "placeholders": {
+      "col": {
+        "type": "String"
+      }
+    }
+  },
+  "@sheetTabName": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@bookChapterN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@importAnyDone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@importAnyNotebooks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@importAnyFailed": {
+    "placeholders": {
+      "files": {
+        "type": "String"
+      }
+    }
+  },
+  "@fontSearch": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@docMargins": {
+    "placeholders": {
+      "mm": {
+        "type": "int"
+      }
+    }
+  }
+}
