@@ -1,5 +1,5 @@
 {
-  "@@locale": "zh",
+  "@@locale": "es",
   "commonCancel": "取消",
   "commonOk": "确定",
   "commonRestore": "恢复",
@@ -954,6 +954,62 @@
   "selStraightenNone": "看起来不像任何形状",
   "settingsLicenses": "鸣谢与许可",
   "popLassoImages": "图片",
+  "@commonError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsSubtitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsErrorLogCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@settingsErrorLogSubject": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsOpenFailed": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "@driveConnectedAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "@driveUploaded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@driveSignInHelpBody": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
   "@commonPageN": {
     "placeholders": {
       "n": {
@@ -1629,6 +1685,65 @@
   "@docMargins": {
     "placeholders": {
       "mm": {
+        "type": "int"
+      }
+    }
+  },
+  "@penOf": {
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "@penPressure": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@pdfProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      }
+    }
+  },
+  "@pdfProgressOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@tplPdfTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@folderMoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@folderCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@createStickerN": {
+    "placeholders": {
+      "n": {
         "type": "int"
       }
     }
