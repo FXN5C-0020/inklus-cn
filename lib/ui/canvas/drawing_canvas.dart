@@ -538,19 +538,29 @@ class ActiveLayerPainter extends CustomPainter {
   /// Dibuja la estela del láser: cada segmento con opacidad según su edad.
   static void _paintLaser(Canvas canvas, CanvasController c, double scale) {
     final trail = c.laserTrail;
-    if (trail.isEmpty) return;
-    final now = DateTime.now().millisecondsSinceEpoch;
-    final fade = CanvasController.laserFade.inMilliseconds;
+    if (trail.length < 2) return;
     _laserGlow.strokeWidth = 14 / scale;
     _laserCore.strokeWidth = 5 / scale;
+    // Keep a coarse four-step fade, but use one Path per fade bucket instead
+    // of two drawLine calls for every sampled segment.
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final fade = CanvasController.laserFade.inMilliseconds;
+    final paths = List<Path?>.filled(4, null);
     for (var i = 1; i < trail.length; i++) {
-      final age = (now - trail[i].t).clamp(0, fade);
-      final alpha = 1 - age / fade;
-      if (alpha <= 0) continue;
-      _laserGlow.color = const Color(0xFFFF1744).withValues(alpha: 0.35 * alpha);
-      _laserCore.color = const Color(0xFFFF5252).withValues(alpha: alpha);
-      canvas.drawLine(trail[i - 1].point, trail[i].point, _laserGlow);
-      canvas.drawLine(trail[i - 1].point, trail[i].point, _laserCore);
+      final age = (now - trail[i].t).clamp(0, fade - 1);
+      final bucket = (age * 4 ~/ fade).clamp(0, 3);
+      final path = paths[bucket] ??= Path()..moveTo(trail[i - 1].point.dx, trail[i - 1].point.dy);
+      path.lineTo(trail[i].point.dx, trail[i].point.dy);
+    }
+    const glowAlpha = [0.35, 0.27, 0.18, 0.09];
+    const coreAlpha = [1.0, 0.75, 0.5, 0.25];
+    for (var i = 0; i < paths.length; i++) {
+      final path = paths[i];
+      if (path == null) continue;
+      _laserGlow.color = const Color(0xFFFF1744).withValues(alpha: glowAlpha[i]);
+      _laserCore.color = const Color(0xFFFF5252).withValues(alpha: coreAlpha[i]);
+      canvas.drawPath(path, _laserGlow);
+      canvas.drawPath(path, _laserCore);
     }
   }
 }

@@ -696,6 +696,8 @@ class CanvasController extends _CanvasCore
 
   /// Duración de la estela del láser.
   static const laserFade = Duration(milliseconds: 750);
+  static const _laserMinPointDistance = 1.2;
+  static const _laserMaxPoints = 180;
 
   void toggleLaser() {
     _laserMode = !_laserMode;
@@ -704,7 +706,18 @@ class CanvasController extends _CanvasCore
   }
 
   void _addLaserPoint(Offset p) {
-    _laserTrail.add((point: p, t: DateTime.now().millisecondsSinceEpoch));
+    final now = DateTime.now().millisecondsSinceEpoch;
+    if (_laserTrail.isNotEmpty &&
+        (p - _laserTrail.last.point).distance * _scale < _laserMinPointDistance) {
+      // MiPen and other high-rate digitizers can emit many nearly identical
+      // samples. Refresh the tail timestamp without adding another segment.
+      _laserTrail[_laserTrail.length - 1] = (point: _laserTrail.last.point, t: now);
+    } else {
+      _laserTrail.add((point: p, t: now));
+      if (_laserTrail.length > _laserMaxPoints) {
+        _laserTrail.removeRange(0, _laserTrail.length - _laserMaxPoints);
+      }
+    }
     _laserTicker ??= Timer.periodic(const Duration(milliseconds: 16), (_) {
       final cutoff = DateTime.now().millisecondsSinceEpoch - laserFade.inMilliseconds;
       _laserTrail.removeWhere((e) => e.t < cutoff);
