@@ -60,7 +60,10 @@ jobs:
         run: flutter gen-l10n
 
       - name: Build ARM64 release APK
-        run: flutter build apk --release --split-per-abi --target-platform android-arm64
+        # Keep the signed release build, but skip R8/resource shrinking in CI.
+        # The project has large native ML Kit dependencies and first-run runners
+        # may otherwise spend too long in Gradle and receive SIGTERM.
+        run: flutter build apk --release --split-per-abi --target-platform android-arm64 --no-shrink
 
       - name: Upload ARM64 APK
         uses: actions/upload-artifact@v4
