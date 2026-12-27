@@ -1553,10 +1553,11 @@
       <div class="setting-row">
         <div class="setting-info">
           <div class="setting-name">音频输出引擎</div>
-          <div class="setting-desc">APK 中自动调用系统 TTS，缺失港音时回退在线语音</div>
+          <div class="setting-desc">离线粤语模型优先；未安装时按设备语音能力回退</div>
         </div>
         <select id="settingAudioEngine" class="setting-select">
-          <option value="auto">自动（系统优先）</option>
+          <option value="auto">自动（离线粤语优先）</option>
+          <option value="offline">离线粤语优先</option>
           <option value="native">仅系统语音</option>
           <option value="online">仅在线港音</option>
         </select>
@@ -1612,11 +1613,21 @@
           <button class="secondary-btn hidden" id="installTtsBtn" type="button">安装系统语音包</button>
           <button class="secondary-btn hidden" id="openTtsSettingsBtn" type="button">系统语音设置</button>
         </div>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+          <div style="font-size:13px;font-weight:650;margin-bottom:4px;">应用内高质量粤语离线语音</div>
+          <div id="voicePackStatus" style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">正在检查语音包…</div>
+          <progress id="voicePackProgress" max="100" value="0" style="width:100%;height:8px;display:none;"></progress>
+          <div class="diag-actions" style="margin-top:8px;">
+            <button class="secondary-btn" id="downloadVoicePackBtn" type="button">下载离线语音包（约 0.8 GB）</button>
+            <button class="secondary-btn hidden" id="deleteVoicePackBtn" type="button">删除语音包</button>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:6px;">首次下载仅使用 Wi‑Fi；模型与粤拼词典在本机运行。安装时需约 1.6 GB 临时空闲空间，完成后占用约 0.8 GB；不占用 APK 安装包体积。</div>
+        </div>
       </div>
 
       <div class="diag-box" style="margin-top:10px; font-size:12px;">
-        <strong>关于港语通 v1.0.0</strong><br />
-        支持简体中文、香港粤语（口语白话 / 书面繁体）与英文三语互译，内置 42 条香港高频场景常用语、常用粤拼字表与简繁口语映射规则。Android APK 通过原生 TextToSpeech 与在线音频双通道保障发声。
+        <strong>关于港语通 v1.0.1</strong><br />
+        支持简体中文、香港粤语（口语白话 / 书面繁体）与英文三语互译，内置 42 条香港高频场景常用语、常用粤拼字表与简繁口语映射规则。Android 可选下载应用内独立粤语模型，安装后不依赖手机系统是否提供粤语语音包。
       </div>
     </div>
   </div>
@@ -2638,6 +2649,12 @@
         } else if (event === "error") {
           setSpeakingUi(null, false);
           showToast(detail || "音频播放失败，请检查网络或系统语音包");
+        } else if (event === "offline_ready") {
+          showToast(detail || "离线粤语语音已就绪");
+          updateVoicePackDiag();
+        } else if (event === "offline_error" || event === "voice_pack_error") {
+          showToast(detail || "离线语音包处理失败");
+          updateVoicePackDiag();
         }
       };
 
@@ -2715,7 +2732,7 @@
             if (state.audioEngine === "online") {
               window.AndroidTTS.playOnlineAudio(clean, ttsLang, rate);
             } else {
-              window.AndroidTTS.speak(clean, ttsLang, rate, 1.0, state.audioEngine === "auto");
+              window.AndroidTTS.speak(clean, ttsLang, rate, 1.0, state.audioEngine !== "native");
             }
             return;
           } catch {
@@ -3181,6 +3198,43 @@
           `英文：${en.voice ? "✓ " + escapeHtml(en.voice.name) : "○ 未检测到本地英文"}`;
       }
 
+      function updateVoicePackDiag() {
+        const statusEl = document.getElementById("voicePackStatus");
+        const progressEl = document.getElementById("voicePackProgress");
+        const downloadBtn = document.getElementById("downloadVoicePackBtn");
+        const deleteBtn = document.getElementById("deleteVoicePackBtn");
+        if (!isAndroidBridge() || typeof window.AndroidTTS.getVoicePackStatus !== "function") {
+          statusEl.textContent = "应用内离线语音仅适用于 Android APK；独立 HTML 使用浏览器语音能力。";
+          downloadBtn.classList.add("hidden"); deleteBtn.classList.add("hidden"); progressEl.style.display = "none";
+          return;
+        }
+        try {
+          const info = JSON.parse(window.AndroidTTS.getVoicePackStatus() || "{}");
+          downloadBtn.classList.remove("hidden");
+          if (info.ready) {
+            statusEl.textContent = "高质量离线粤语引擎已就绪，可在断网时使用。";
+            downloadBtn.classList.add("hidden"); deleteBtn.classList.remove("hidden"); progressEl.style.display = "none";
+          } else if (info.error) {
+            statusEl.textContent = `模型已保留，但初始化失败：${info.error}。可删除后重新下载。`;
+            downloadBtn.classList.add("hidden"); deleteBtn.classList.remove("hidden"); progressEl.style.display = "none";
+          } else if (info.installing || info.state === "installing" || (info.installed && info.state === "loading")) {
+            statusEl.textContent = "语音包已下载，正在校验并初始化模型…";
+            downloadBtn.classList.add("hidden"); deleteBtn.classList.add("hidden"); progressEl.style.display = "block"; progressEl.removeAttribute("value");
+          } else if (info.state === "downloading") {
+            const mb = (n) => (Number(n || 0) / 1048576).toFixed(0);
+            statusEl.textContent = info.total > 0 ? `正在下载：${mb(info.downloaded)} / ${mb(info.total)} MB（仅使用 Wi‑Fi）` : "正在下载高质量语音包（约 0.8 GB；仅使用 Wi‑Fi）";
+            progressEl.style.display = "block"; progressEl.value = info.total > 0 ? Math.min(100, info.downloaded * 100 / info.total) : 0;
+            downloadBtn.textContent = "下载进行中…"; downloadBtn.disabled = true;
+          } else if (info.state === "failed") {
+            statusEl.textContent = `下载失败（系统原因 ${info.reason || "未知"}），可重新尝试。`;
+            progressEl.style.display = "none"; downloadBtn.textContent = "重试下载离线语音包"; downloadBtn.disabled = false;
+          } else {
+            statusEl.textContent = "尚未下载。模型约 0.8 GB；下载完成后可离线朗读，不依赖设备系统粤语包。";
+            progressEl.style.display = "none"; downloadBtn.textContent = "下载离线语音包（约 0.8 GB）"; downloadBtn.disabled = false; deleteBtn.classList.add("hidden");
+          }
+        } catch { statusEl.textContent = "暂时无法读取语音包状态。"; }
+      }
+
       /* =====================================================================
        * 12. UTILITIES
        * ===================================================================== */
@@ -3599,6 +3653,7 @@
         const modal = document.getElementById("settingsModal");
         document.getElementById("openSettingsBtn").addEventListener("click", () => {
           updateAudioDiag();
+          updateVoicePackDiag();
           modal.classList.add("open");
         });
         document.getElementById("closeSettingsBtn").addEventListener("click", () => modal.classList.remove("open"));
@@ -3617,6 +3672,25 @@
           saveState();
           updateAudioDiag();
         });
+        document.getElementById("downloadVoicePackBtn").addEventListener("click", () => {
+          if (!isAndroidBridge()) return;
+          const ok = window.confirm("高质量模型约 0.8 GB，且仅通过 Wi‑Fi 下载。下载完成后可在无网络时朗读。是否继续？");
+          if (!ok) return;
+          const result = window.AndroidTTS.startVoicePackDownload();
+          if (result === "started" || result === "downloading") showToast("已启动下载，可在通知栏查看进度");
+          else if (result === "installed") showToast("离线粤语语音包已安装，正在初始化");
+          else showToast(String(result).replace(/^error:/, ""));
+          updateVoicePackDiag();
+        });
+        document.getElementById("deleteVoicePackBtn").addEventListener("click", () => {
+          if (!isAndroidBridge() || !window.confirm("删除约 0.8 GB 的离线粤语语音包？删除后需联网重新下载才能使用。")) return;
+          const removed = window.AndroidTTS.deleteVoicePack();
+          showToast(removed ? "已删除离线粤语语音包" : "删除失败");
+          updateVoicePackDiag();
+        });
+        window.setInterval(() => {
+          if (modal.classList.contains("open")) updateVoicePackDiag();
+        }, 1600);
         document.getElementById("settingRate").addEventListener("input", (e) => {
           state.rate = Number(e.target.value);
           document.getElementById("rateValueLabel").textContent = `${state.rate.toFixed(2)}×`;

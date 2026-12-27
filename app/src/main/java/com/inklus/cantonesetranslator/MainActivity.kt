@@ -6,6 +6,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.app.DownloadManager
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.media.AudioAttributes
@@ -14,6 +15,7 @@ import android.media.PlaybackParams
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Environment
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.view.ViewGroup
@@ -34,15 +36,26 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import org.json.JSONObject
 import java.net.URLEncoder
+import java.io.File
+import java.io.FileInputStream
+import java.security.MessageDigest
 import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.zip.ZipInputStream
 
 class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     private lateinit var webView: WebView
     private var tts: TextToSpeech? = null
     private var ttsReady = false
+    @Volatile private var offlineEngineReady = false
+    @Volatile private var offlineEngineError: String? = null
+    private val voiceInstallRunning = AtomicBoolean(false)
+    private val voicePackPrefs by lazy { getSharedPreferences("voice_pack", Context.MODE_PRIVATE) }
+    private val voicePackDir by lazy { File(filesDir, "cantonese-voice-pack") }
+    private val voiceDownloadIdKey = "download_id"
     @Volatile private var mediaPlayer: MediaPlayer? = null
     @Volatile private var playSessionId = 0
     private val bgExecutor = Executors.newSingleThreadExecutor()
@@ -139,6 +152,13 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             tts = TextToSpeech(this, this)
         } catch (_: Exception) {
             ttsReady = false
+        }
+
+        try {
+            System.loadLibrary("canto_tts_jni")
+            if (isVoicePackInstalled()) bgExecutor.execute { initializeOfflineEngine() }
+        } catch (_: UnsatisfiedLinkError) {
+            // Old/debug builds without the optional native engine keep using the system TTS.
         }
 
         webView.loadUrl("file:///android_asset/index.html")
@@ -380,6 +400,168 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         }
     }
 
+    private external fun nativeInit(modelDir: String, g2pDir: String, ortLibrary: String): Int
+    private external fun nativeReady(): Boolean
+    private external fun nativeSynthesize(text: String, outputPath: String): Int
+    private external fun nativeShutdown()
+
+    private fun isVoicePackInstalled(): Boolean =
+        File(voicePackDir, "model/browser_poc_manifest.json").isFile &&
+            listOf("word.bin", "char.bin").all { File(voicePackDir, "g2p/$it").isFile }
+
+    private fun initializeOfflineEngine() {
+        if (offlineEngineReady || !isVoicePackInstalled()) return
+        try {
+            val ort = File(applicationInfo.nativeLibraryDir, "libonnxruntime.so")
+            if (!ort.isFile) throw IllegalStateException("Android ONNX Runtime 未打包")
+            nativeInit(File(voicePackDir, "model").absolutePath,
+                File(voicePackDir, "g2p").absolutePath, ort.absolutePath)
+            offlineEngineReady = nativeReady()
+            offlineEngineError = if (offlineEngineReady) null else "离线引擎没有成功启动"
+            if (offlineEngineReady) notifyJsTTS("offline_ready", "高质量离线粤语语音已就绪。")
+        } catch (e: Exception) {
+            offlineEngineReady = false
+            offlineEngineError = e.message ?: "离线语音引擎初始化失败"
+            notifyJsTTS("offline_error", e.message ?: "离线语音引擎初始化失败")
+        } catch (e: UnsatisfiedLinkError) {
+            offlineEngineReady = false
+            offlineEngineError = "离线语音组件无法加载"
+            notifyJsTTS("offline_error", "离线语音组件无法加载")
+        }
+    }
+
+    private fun enqueueVoicePackDownload(): Long {
+        val url = "https://github.com/FXN5C-0020/inklus-cn/releases/download/cantonese-v1.0.1/cantonese-voice-pack-v1.0.1.zip"
+        val request = DownloadManager.Request(Uri.parse(url))
+            .setTitle("港语通高质量粤语语音包")
+            .setDescription("约 0.8 GB；请连接 Wi-Fi，下载完成后可离线朗读")
+            .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+            .setAllowedOverMetered(false)
+            .setAllowedOverRoaming(false)
+            .setDestinationInExternalFilesDir(this, Environment.DIRECTORY_DOWNLOADS,
+                "cantonese-voice-pack-v1.0.1.zip")
+        val id = (getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager).enqueue(request)
+        voicePackPrefs.edit().putLong(voiceDownloadIdKey, id).apply()
+        return id
+    }
+
+    private fun installDownloadedVoicePack(id: Long) {
+        if (!voiceInstallRunning.compareAndSet(false, true)) return
+        try {
+            val dm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+            val pfd = dm.openDownloadedFile(id)
+            val staging = File(filesDir, "cantonese-voice-pack.staging")
+            staging.deleteRecursively()
+            staging.mkdirs()
+            pfd.use { descriptor ->
+                ZipInputStream(FileInputStream(descriptor.fileDescriptor).buffered()).use { zip ->
+                    val buffer = ByteArray(64 * 1024)
+                    var total = 0L
+                    while (true) {
+                        val entry = zip.nextEntry ?: break
+                        val out = File(staging, entry.name).canonicalFile
+                        val root = staging.canonicalFile.path + File.separator
+                        if (out.path != staging.canonicalPath && !out.path.startsWith(root)) {
+                            throw SecurityException("语音包包含非法路径")
+                        }
+                        if (entry.isDirectory) out.mkdirs() else {
+                            out.parentFile?.mkdirs()
+                            out.outputStream().buffered().use { sink ->
+                                while (true) {
+                                    val n = zip.read(buffer)
+                                    if (n < 0) break
+                                    total += n
+                                    if (total > 2_000_000_000L) throw SecurityException("语音包大小异常")
+                                    sink.write(buffer, 0, n)
+                                }
+                            }
+                        }
+                        zip.closeEntry()
+                    }
+                }
+            }
+            verifyVoicePack(staging)
+            val old = File(filesDir, "cantonese-voice-pack.old")
+            old.deleteRecursively()
+            if (voicePackDir.exists() && !voicePackDir.renameTo(old)) throw IllegalStateException("无法替换旧语音包")
+            if (!staging.renameTo(voicePackDir)) {
+                old.renameTo(voicePackDir)
+                throw IllegalStateException("无法安装语音包")
+            }
+            old.deleteRecursively()
+            voicePackPrefs.edit().putBoolean("installed", true).apply()
+            dm.remove(id)
+            bgExecutor.execute { initializeOfflineEngine() }
+        } catch (e: Exception) {
+            File(filesDir, "cantonese-voice-pack.staging").deleteRecursively()
+            (getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager).remove(id)
+            voicePackPrefs.edit().remove(voiceDownloadIdKey).apply()
+            notifyJsTTS("voice_pack_error", e.message ?: "语音包安装失败")
+        } finally {
+            voiceInstallRunning.set(false)
+        }
+    }
+
+    private fun verifyVoicePack(root: File) {
+        val sums = File(root, "SHA256SUMS")
+        if (!sums.isFile) throw SecurityException("语音包缺少校验清单")
+        sums.forEachLine { line ->
+            val match = Regex("^([0-9a-fA-F]{64})\\s+(.+)$").matchEntire(line.trim())
+                ?: throw SecurityException("语音包校验清单格式错误")
+            val target = File(root, match.groupValues[2]).canonicalFile
+            if (!target.path.startsWith(root.canonicalPath + File.separator) || !target.isFile)
+                throw SecurityException("语音包文件缺失或路径非法")
+            val digest = MessageDigest.getInstance("SHA-256")
+            target.inputStream().buffered().use { input ->
+                val buffer = ByteArray(128 * 1024)
+                while (true) { val n = input.read(buffer); if (n < 0) break; digest.update(buffer, 0, n) }
+            }
+            val actual = digest.digest().joinToString("") { "%02x".format(it) }
+            if (!actual.equals(match.groupValues[1], ignoreCase = true))
+                throw SecurityException("语音包校验失败：${target.name}")
+        }
+        if (!File(root, "model/browser_poc_manifest.json").isFile ||
+            !File(root, "g2p/word.bin").isFile || !File(root, "g2p/char.bin").isFile)
+            throw SecurityException("语音包缺少必要模型或粤拼词典")
+    }
+
+    private fun playOfflineCantonese(text: String, rate: Float) {
+        val session = playSessionId
+        val wav = File(cacheDir, "cantonese-${UUID.randomUUID()}.wav")
+        notifyJsTTS("generating", "正在本机生成粤语语音…")
+        bgExecutor.execute {
+            try {
+                nativeSynthesize(text, wav.absolutePath)
+                runOnUiThread {
+                    if (session != playSessionId) { wav.delete(); return@runOnUiThread }
+                    try {
+                        val player = MediaPlayer().apply {
+                            setAudioAttributes(AudioAttributes.Builder()
+                                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                                .setUsage(AudioAttributes.USAGE_MEDIA).build())
+                            setDataSource(wav.absolutePath)
+                            setOnPreparedListener { p ->
+                                if (session != playSessionId) { p.release(); wav.delete(); return@setOnPreparedListener }
+                                try { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) p.playbackParams = PlaybackParams().setSpeed(rate.coerceIn(0.6f, 1.5f)) } catch (_: Exception) {}
+                                p.start()
+                            }
+                            setOnCompletionListener { p -> p.release(); wav.delete(); if (mediaPlayer === p) mediaPlayer = null; notifyJsTTS("done", "") }
+                            setOnErrorListener { p, _, _ -> p.release(); wav.delete(); if (mediaPlayer === p) mediaPlayer = null; notifyJsTTS("error", "离线粤语音频播放失败"); true }
+                        }
+                        mediaPlayer = player
+                        player.prepareAsync()
+                        notifyJsTTS("start", "")
+                    } catch (e: Exception) {
+                        wav.delete(); notifyJsTTS("error", e.message ?: "离线音频播放失败")
+                    }
+                }
+            } catch (e: Exception) {
+                wav.delete()
+                runOnUiThread { if (session == playSessionId) notifyJsTTS("error", e.message ?: "离线粤语合成失败") }
+            }
+        }
+    }
+
     inner class AndroidTTSBridge {
 
         @JavascriptInterface
@@ -392,6 +574,12 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                 }
 
                 stopPlayback()
+                val isCantonese = lang.equals("zh-HK", ignoreCase = true) ||
+                    lang.startsWith("yue", ignoreCase = true)
+                if (isCantonese && offlineEngineReady && nativeReady()) {
+                    playOfflineCantonese(clean, rate)
+                    return@runOnUiThread
+                }
                 val engine = tts
                 if (!ttsReady || engine == null) {
                     if (preferOnlineFallback) {
@@ -402,9 +590,6 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                     }
                     return@runOnUiThread
                 }
-
-                val isCantonese = lang.equals("zh-HK", ignoreCase = true) ||
-                    lang.startsWith("yue", ignoreCase = true)
 
                 if (isCantonese) {
                     val yueLocale = findCantoneseLocale(engine)
@@ -483,6 +668,63 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                 json.put("engine", "")
             }
             return json.toString()
+        }
+
+        @JavascriptInterface
+        fun getVoicePackStatus(): String {
+            val json = JSONObject()
+            json.put("installed", offlineEngineReady || isVoicePackInstalled())
+            json.put("ready", offlineEngineReady)
+            offlineEngineError?.let { json.put("error", it) }
+            json.put("installing", voiceInstallRunning.get())
+            val id = voicePackPrefs.getLong(voiceDownloadIdKey, -1L)
+            if (id < 0) { json.put("state", if (isVoicePackInstalled()) "loading" else "missing"); return json.toString() }
+            val dm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+            val cursor = dm.query(DownloadManager.Query().setFilterById(id))
+            cursor?.use {
+                if (!it.moveToFirst()) { json.put("state", if (isVoicePackInstalled()) "loading" else "missing"); return json.toString() }
+                val status = it.getInt(it.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
+                val downloaded = it.getLong(it.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR))
+                val total = it.getLong(it.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES))
+                json.put("downloaded", downloaded); json.put("total", total)
+                when (status) {
+                    DownloadManager.STATUS_RUNNING, DownloadManager.STATUS_PENDING, DownloadManager.STATUS_PAUSED -> json.put("state", "downloading")
+                    DownloadManager.STATUS_SUCCESSFUL -> {
+                        json.put("state", if (voiceInstallRunning.get()) "installing" else "installing")
+                        if (!isVoicePackInstalled() && !voiceInstallRunning.get()) bgExecutor.execute { installDownloadedVoicePack(id) }
+                    }
+                    DownloadManager.STATUS_FAILED -> { json.put("state", "failed"); json.put("reason", it.getInt(it.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON))) }
+                    else -> json.put("state", "missing")
+                }
+            }
+            return json.toString()
+        }
+
+        @JavascriptInterface
+        fun startVoicePackDownload(): String {
+            if (isVoicePackInstalled()) { bgExecutor.execute { initializeOfflineEngine() }; return "installed" }
+            val existing = voicePackPrefs.getLong(voiceDownloadIdKey, -1L)
+            val dm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+            if (existing >= 0) {
+                val c = dm.query(DownloadManager.Query().setFilterById(existing))
+                c?.use { if (it.moveToFirst() && it.getInt(it.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS)) in listOf(DownloadManager.STATUS_RUNNING, DownloadManager.STATUS_PENDING, DownloadManager.STATUS_PAUSED)) return "downloading" }
+                dm.remove(existing)
+            }
+            return try { enqueueVoicePackDownload(); "started" } catch (e: Exception) { "error:${e.message ?: "下载任务无法启动"}" }
+        }
+
+        @JavascriptInterface
+        fun deleteVoicePack(): Boolean {
+            return try {
+                if (offlineEngineReady) nativeShutdown()
+                offlineEngineReady = false
+                offlineEngineError = null
+                val downloadId = voicePackPrefs.getLong(voiceDownloadIdKey, -1L)
+                if (downloadId >= 0) (getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager).remove(downloadId)
+                voicePackDir.deleteRecursively()
+                voicePackPrefs.edit().remove("installed").remove(voiceDownloadIdKey).apply()
+                true
+            } catch (_: Exception) { false }
         }
 
         @JavascriptInterface

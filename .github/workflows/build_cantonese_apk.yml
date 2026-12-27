@@ -11,7 +11,7 @@ permissions:
 jobs:
   build-and-release:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 120
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -26,6 +26,31 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
+
+      - name: Set up Rust Android targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+
+      - name: Ensure Android SDK, NDK 27.2, and licenses
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$SDK_ROOT/ndk/27.2.12479018" >> "$GITHUB_ENV"
+          SDKMANAGER="$(ls -1 "$SDK_ROOT"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | sort -V | tail -n 1)"
+          if [ -z "$SDKMANAGER" ]; then SDKMANAGER="$(command -v sdkmanager)"; fi
+          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
+
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk --version 3.5.4 --locked
+
+      - name: Build Rust JNI libraries for Android
+        run: >-
+          cargo ndk -t arm64-v8a -t armeabi-v7a -t x86 -t x86_64
+          -o app/src/main/jniLibs build --release
+          --manifest-path app/src/main/rust/canto-tts-jni/Cargo.toml
 
       - name: Generate release keystore
         env:
@@ -50,35 +75,25 @@ jobs:
           storeFile=$RUNNER_TEMP/cantonese-release.jks
           EOF
 
-      - name: Ensure Android SDK 35 and licenses
-        run: |
-          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
-          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
-          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
-          SDKMANAGER="$(ls -1 "$SDK_ROOT"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | sort -V | tail -n 1)"
-          if [ -z "$SDKMANAGER" ]; then
-            SDKMANAGER="$(command -v sdkmanager)"
-          fi
-          echo "Using sdkmanager: $SDKMANAGER"
-          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
-          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
-
       - name: Build signed release APK
         run: gradle --no-daemon assembleRelease
 
-      - name: Prepare release assets
+      - name: Prepare APK and HTML assets
         run: |
           mkdir -p release-assets
-          cp app/build/outputs/apk/release/app-release.apk release-assets/cantonese-translator-v1.0.0-release.apk
+          cp app/build/outputs/apk/release/app-release.apk release-assets/cantonese-translator-v1.0.1-release.apk
           cp app/src/main/assets/index.html release-assets/cantonese-translator.html
           ls -lh release-assets
+
+      - name: Build licensed offline Cantonese voice pack
+        run: bash scripts/build_cantonese_voice_pack.sh
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: cantonese-translator-v1.0.0-apk
+          name: cantonese-translator-v1.0.1-apk
           path: |
-            release-assets/cantonese-translator-v1.0.0-release.apk
+            release-assets/cantonese-translator-v1.0.1-release.apk
             release-assets/cantonese-translator.html
           if-no-files-found: error
           retention-days: 30
@@ -87,38 +102,27 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="cantonese-v1.0.0"
-          TITLE="港语通 v1.0.0 — 简中 / 香港粤语 / 英文互译与音频朗读（APK + HTML）"
+          TAG="cantonese-v1.0.1"
+          TITLE="港语通 v1.0.1 — 应用内高质量粤语离线语音"
           cat > release-notes.md <<'EOF'
-          ## 软件简介｜What is this?
+          ## 港语通 v1.0.1
 
-          **港语通（Hong Kong Cantonese Translator）** 是一款轻量、支持离线的 **简体中文 ↔ 香港粤语 ↔ 英文三语互译与语音朗读工具**，包含：
-          - **Android 安装包**：`cantonese-translator-v1.0.0-release.apk`（支持 Android 7.0+，内置原生 TextToSpeech 桥接与在线港音回退）
-          - **独立单文件网页版**：`cantonese-translator.html`（手机/电脑浏览器双击即可使用）
+          在保留原有三语互译、粤拼、场景短语和历史记录功能的基础上，Android 新增**应用内高质量粤语离线语音**。该引擎独立于手机系统 TTS，因此不要求小米等设备预装 `yue/zh-HK` 系统语音包。
 
-          > **分支说明**：本版本由独立分支 `cantonese-translator` 自动构建发布，与 `main` 分支的 `inklus-cn` 主应用完全隔离、互不影响。
+          ### Release assets
+          - `cantonese-translator-v1.0.1-release.apk` — Android 安装包（Android 7.0+）
+          - `cantonese-voice-pack-v1.0.1.zip` — 应用设置页按需下载的模型与粤拼资源，约 0.8 GB；另附 SHA-256 文件清单及 Apache-2.0 许可/NOTICE
+          - `cantonese-voice-pack-v1.0.1.zip.sha256` — 语音包归档 SHA-256
+          - `cantonese-translator.html` — 单文件网页版本（网页版本不包含 Android native 离线模型）
 
-          ## 核心功能
+          ### 离线粤语语音安装
+          安装 APK 后进入“设置与语音引擎”，点击“下载离线语音包”。为避免移动数据流量，下载仅允许 Wi‑Fi；语音包下载、校验、安装完成后可断网合成粤语。模型包约 0.8 GB；解压安装期间因 ZIP 与展开文件同时存在，建议至少预留约 1.6 GB 空闲空间。尚未安装语音包时，按设置使用系统 TTS 或在线语音回退。
 
-          - **三语互译 & 自动检测**：简体中文（`zh-CN`）、香港粤语（`yue` / `zh-HK`）、英文（`en`）任意方向互译，支持 **三语同显**（输入一门语言，同时显示另外两门语言）。
-          - **港式口语化转换**：一键在 **港式口语（白话，如：咩/冇/呢度/食飯）** 与 **书面繁体** 之间切换。
-          - **粤语拼音（Jyutping）**：在粤语译文与常用语下方自动标注带声调粤拼，方便跟读学习。
-          - **双通道音频输出（TTS）**：
-            - APK 优先调用手机系统原生 `TextToSpeech`（`zh-HK` / `zh-CN` / `en-US`）
-            - 若设备未安装香港粤语语音包，自动切换 **在线港音音频播放**，也可在设置中一键打开系统语音包安装页面
-            - 支持 **正常 / 慢速（0.7×）跟读**、语速调节、翻译后自动朗读与实时音波动画
-          - **在线 + 离线双模式**：联网支持任意长句翻译；离线内置 **42 条香港高频场景常用语**（问候、茶餐厅、交通、购物、职场、求助）及本地港语口语/简繁转换规则。
-          - **本地历史记录与收藏**：翻译记录与星标收藏自动保存在本机，支持搜索、重新填入与一键朗读；支持深浅色主题切换。
+          ### 重要的安装兼容提示
+          旧版 v1.0.0 工作流每次构建都生成临时签名密钥，原签名无法用于升级。本版 APK 可能无法直接覆盖安装在 v1.0.0 上；需要先卸载旧版，再安装本版。卸载 Android 应用会清除其本地历史记录与收藏，请先自行备份需要保留的数据。
 
-          ## 安装说明
-
-          1. 下载下方资产中的 **`cantonese-translator-v1.0.0-release.apk`** 到 Android 手机。
-          2. 允许“安装未知应用”后直接安装，打开即可使用（图标为青绿色声波对话气泡，名称 **港语通**）。
-          3. 也可直接下载 **`cantonese-translator.html`** 在桌面或手机浏览器离线打开使用。
-
-          ## 标签｜Tags
-
-          `香港粤语` · `简体中文` · `英文互译` · `粤拼 Jyutping` · `音频朗读 TTS` · `Android APK` · `HTML 单文件`
+          ### 开源与复现
+          语音模型为 `typangaa/canto-tts-nano`（Apache-2.0，固定模型 revision）；Rust 推理核心、G2P 词典生成 revision、词典数据来源和许可随语音包提供。Android 通过 ONNX Runtime 1.31.0 执行本地推理。
           EOF
 
           if gh release view "$TAG" >/dev/null 2>&1; then

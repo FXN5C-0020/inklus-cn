@@ -8,3 +8,4 @@ key.properties
 release-assets/
 release-notes.md
 .DS_Store
+**/target/
